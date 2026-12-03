@@ -1,0 +1,3 @@
+https://www.python.org/about/
+https://docs.python.org/3/
+https://www.ietf.org/contact/
