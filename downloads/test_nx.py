@@ -6,3 +6,6 @@ def test_api():
  c=w.init_watch(":memory:"); a.ping=lambda u:"x"; assert a.check_api(c,"1","u")[3]
 def test_dedup():
  assert len(d.dedup_rows([["X@y.com"],["x@y.com"]]))==1
+def test_safe(tmp_path):
+ p=tmp_path/"in.csv"; p.write_text("A@b.com\na@b.com\n")
+ o=tmp_path/"out.csv"; n,h=d.safe_clean(str(p),str(o)); assert n==1 and len(h)==16
