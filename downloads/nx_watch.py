@@ -17,3 +17,6 @@ def write_delta_csv(deltas,out="delta_report.csv"):
  w.writerow(["id","url","old_price","new_price","pct_change","changed"])
  [w.writerow([i,u,o,n,p,ch]) for i,u,o,n,p,ch in deltas if ch]
  return out
+def export_items(c,out="delta_report.csv"):
+ rows=c.execute("SELECT id,url,price FROM items").fetchall()
+ csv.writer(open(out,"w",newline="")).writerows([["id","url","price"]]+list(rows))
