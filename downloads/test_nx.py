@@ -9,3 +9,6 @@ def test_dedup():
 def test_safe(tmp_path):
  p=tmp_path/"in.csv"; p.write_text("A@b.com\na@b.com\n")
  o=tmp_path/"out.csv"; n,h=d.safe_clean(str(p),str(o)); assert n==1 and len(h)==16
+def test_price():
+ assert w.clean_price("$1,299.50")==1299.5
+ assert w.clean_price("N/A") is None

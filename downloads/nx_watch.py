@@ -20,3 +20,7 @@ def write_delta_csv(deltas,out="delta_report.csv"):
 def export_items(c,out="delta_report.csv"):
  rows=c.execute("SELECT id,url,price FROM items").fetchall()
  csv.writer(open(out,"w",newline="")).writerows([["id","url","price"]]+list(rows))
+import re
+def clean_price(v):
+ m=re.search(r"-?\d+(?:\.\d+)?",str(v).replace(",",""))
+ return float(m.group()) if m else None
