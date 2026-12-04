@@ -12,3 +12,6 @@ def test_safe(tmp_path):
 def test_price():
  assert w.clean_price("$1,299.50")==1299.5
  assert w.clean_price("N/A") is None
+def test_api_guard():
+ h=a.payload_hash(b"not-json{")
+ assert len(h)==16 and a.safe_json("http://127.0.0.1:9")["ok"] is False
