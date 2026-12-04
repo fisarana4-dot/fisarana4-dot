@@ -1,0 +1,2 @@
+id,url,old_price,new_price,pct_change,changed
+SKU-1,https://shop.ex/1,100,85,-15.0,True
