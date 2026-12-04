@@ -24,3 +24,8 @@ def test_replay(tmp_path):
  p=tmp_path/"r.jsonl"
  l.record_run(str(p),"dedup","h1","h2")
  assert l.verify_replay(str(p),"h1","h2") is True
+def test_replay_safe(tmp_path):
+ p=tmp_path/"bad.jsonl"
+ assert l.verify_replay(str(p),"a","b") is False
+ p.write_text("{bad\n{\"in\":\"a\",\"out\":\"b\"}\n")
+ assert l.verify_replay(str(p),"a","b") is True
