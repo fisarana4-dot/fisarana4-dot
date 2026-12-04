@@ -15,3 +15,8 @@ def test_price():
 def test_api_guard():
  h=a.payload_hash(b"not-json{")
  assert len(h)==16 and a.safe_json("http://127.0.0.1:9")["ok"] is False
+import nx_ledger as l
+def test_ledger(tmp_path):
+ p=tmp_path/"run.jsonl"
+ r=l.record_run(str(p),"dedup","a1","b2",{"rows":2})
+ assert r["out"]=="b2" and p.exists()
