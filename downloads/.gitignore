@@ -15,3 +15,4 @@ delta_report.csv
 *.elf
 *.sh
 *.txt
+*.db
