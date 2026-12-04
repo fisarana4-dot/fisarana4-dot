@@ -1,3 +1,4 @@
+import subprocess as sp, sys
 import nx_watch as w,nx_api as a,nx_dedup as d
 def test_watch():
  c=w.init_watch(":memory:"); w.record_item(c,"1","u",50,"$50")
@@ -29,7 +30,6 @@ def test_replay_safe(tmp_path):
  assert l.verify_replay(str(p),"a","b") is False
  p.write_text("{bad\n{\"in\":\"a\",\"out\":\"b\"}\n")
  assert l.verify_replay(str(p),"a","b") is True
-import subprocess as sp, sys
 def test_cli():
  r=sp.run([sys.executable,"nx_cli.py","verify","x.csv","y.csv"],capture_output=True,text=True)
  assert r.returncode==1 and "Traceback" not in r.stderr
