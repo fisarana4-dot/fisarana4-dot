@@ -20,3 +20,7 @@ def test_ledger(tmp_path):
  p=tmp_path/"run.jsonl"
  r=l.record_run(str(p),"dedup","a1","b2",{"rows":2})
  assert r["out"]=="b2" and p.exists()
+def test_replay(tmp_path):
+ p=tmp_path/"r.jsonl"
+ l.record_run(str(p),"dedup","h1","h2")
+ assert l.verify_replay(str(p),"h1","h2") is True
